@@ -1,0 +1,6 @@
+{
+  "name": "THE BOARD 100",
+  "description": "Kerissa Naicker's THE BOARD 100 — Collective Intelligence AI Boardroom. One Idea. One Hundred Minds.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

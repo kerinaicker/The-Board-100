@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian: #080809;
+    --midnight: #101012;
+    --charcoal: #19191D;
+    --gold: #D4AF37;
+    --gold-brushed: #C6A66B;
+    --gold-pale: #F1DCA7;
+    --ivory: #F5F1E8;
+    --muted-grey: #929296;
+    --emerald: #39B980;
+    --ruby: #C85A60;
+    --amber: #D9A441;
+  }
+
+  html {
+    background-color: #080809;
+    color: #F5F1E8;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F1DCA7 0%, #D4AF37 50%, #C6A66B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-metallic-btn {
+  background: linear-gradient(135deg, #F1DCA7 0%, #D4AF37 52%, #B58E2A 100%);
+  color: #080809;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease, box-shadow 180ms ease;
+}
+
+.gold-metallic-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.25);
+}
+
+.gold-metallic-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080809;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 166, 107, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+/* Reduced motion support */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print layout for Executive Reports */
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-report {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-report * {
+    color: #1A1A1D !important;
+    border-color: #D4D4D8 !important;
+    background: transparent !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
